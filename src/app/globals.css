@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #faf9fc;
+  --surface: #ffffff;
+  --surface-subtle: #f3f1f8;
+  --border: #e5e1ee;
+  --border-strong: #d0c9e0;
+  --ink: #14192e;
+  --ink-secondary: #474e68;
+  --ink-muted: #69708a;
+  --navy: #1e2e5c;
+  --lavender: #725fa3;
+  --lavender-soft: #ede8fa;
+  --sage: #277256;
+  --sage-soft: #e7f4ee;
+  --rose: #b4375a;
+  --rose-soft: #fbecef;
+  --amber: #9e6316;
+  --amber-soft: #fcf3e3;
+}
+
+.dark {
+  --bg: #0b0d14;
+  --surface: #111521;
+  --surface-subtle: #171c2c;
+  --border: #23293f;
+  --border-strong: #323b59;
+  --ink: #f3f2f8;
+  --ink-secondary: #b2b8cc;
+  --ink-muted: #8b92ab;
+  --navy: #9eb4eb;
+  --lavender: #b8a9e6;
+  --lavender-soft: #211d35;
+  --sage: #5cd1a5;
+  --sage-soft: #122921;
+  --rose: #f07596;
+  --rose-soft: #2d161f;
+  --amber: #e8b25d;
+  --amber-soft: #2c2112;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-navy: var(--navy);
+  --color-lavender: var(--lavender);
+  --color-lavender-soft: var(--lavender-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+
+  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--lavender-soft);
+  color: var(--ink);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lavender);
+}
