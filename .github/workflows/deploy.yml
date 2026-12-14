@@ -53,3 +53,18 @@ jobs:
           rsync -az --delete \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT -o StrictHostKeyChecking=yes" \
             out/ "$SSH_USER@$SSH_HOST:/var/www/nooxygen/releases/${GITHUB_SHA}/"
+      
+      - name: Activate deployment
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          ssh -i ~/.ssh/deploy_key \
+            -p "$SSH_PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$SSH_USER@$SSH_HOST" \
+            "set -e; \
+            test -f /var/www/nooxygen/releases/${GITHUB_SHA}/index.html; \
+            ln -sfn /var/www/nooxygen/releases/${GITHUB_SHA} /var/www/nooxygen/releases/current.new; \
+            mv -Tf /var/www/nooxygen/releases/current.new /var/www/nooxygen/releases/current"
