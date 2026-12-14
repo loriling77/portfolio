@@ -1,6 +1,6 @@
 name: Deploy NoOxygen Portfolio
 
-on:
+"on":
   push:
     branches:
       - main
